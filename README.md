@@ -1,6 +1,9 @@
 # Banking System API
 
 Este es un proyecto backend construido con .NET para gestionar un sistema bancario básico. Permite manejar identidades de usuarios, apertura de cuentas, depósitos, transferencias y consultas de saldo.
+ 
+ **URL del repositorio:** [https://github.com/mejia-jose/banking-system-backend](https://github.com/mejia-jose/banking-system-backend)
+ **Rama:** `master`
 
 ## Estructura del Proyecto
 
@@ -88,19 +91,29 @@ El diseño de esta solución se basó en varias decisiones clave para asegurar e
 - Base de datos relacional (Entity Framework Core)
 
 ## Configuración y ejecución
-
-1. Restaura las dependencias del proyecto ubicándose en la raíz:
-   ```bash
-   dotnet restore BankingSystem.sln
-   ```
-2. Aplica las migraciones a la base de datos asegurándote de tener la conexión de base de datos correctamente configurada en tu `appsettings.json`, y luego ejecuta los siguientes comandos de Entity Framework Core para aplicar las migraciones de `IdentityDbContext` y `AccountsDbContext`:
-   ```bash
-   dotnet ef database update --context IdentityDbContext --project src/BankingSystem.Identity --startup-project src/BankingSystem.Api
-   dotnet ef database update --context AccountsDbContext --project src/BankingSystem.Accounts --startup-project src/BankingSystem.Api
-   ```
-3. Ejecuta la aplicación:
-   ```bash
-   dotnet run --project src/BankingSystem.Api/BankingSystem.Api.csproj
-   ```
-
-Una vez en ejecución, la documentación de la API se encontrará disponible mediante Swagger.
+ 
+ 1. **Clonar el Repositorio**: 
+    ```bash
+    git clone https://github.com/mejia-jose/banking-system-backend.git
+    ```
+ 2. **Restaurar Paquetes**: Ubicarse en la raíz del proyecto y ejecutar:
+    ```bash
+    dotnet restore
+    ```
+ 3. **Configurar el archivo appsettings.json**: Configurar la cadena de conexión en `src/BankingSystem.Api/appsettings.json`:
+    ```json
+    "ConnectionStrings": {
+      "DefaultConnection": "Host=localhost;Database=banking_system;Username=tu_usuario;Password=tu_contraseña"
+    }
+    ```
+ 4. **Ejecutar Migraciones**: Ejecuta los siguientes comandos para aplicar las migraciones de los contextos de Identity y Accounts:
+    ```bash
+    dotnet ef database update --context IdentityDbContext --project src/BankingSystem.Identity --startup-project src/BankingSystem.Api
+    dotnet ef database update --context AccountsDbContext --project src/BankingSystem.Accounts --startup-project src/BankingSystem.Api
+    ```
+ 5. **Ejecutar API**:
+    ```bash
+    dotnet run --project src/BankingSystem.Api
+    ```
+ 
+ Una vez en ejecución, la documentación de la API se encontrará disponible mediante Swagger.
